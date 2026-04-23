@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fasika Ayalew | Poetry</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin:0;
+    background:#f5f5f5;
+}
+
+header {
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+.container {
+    max-width:800px;
+    margin:auto;
+    padding:20px;
+}
+
+.poem {
+    background:white;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:8px;
+}
+
+textarea, input {
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+
+button {
+    background:#111;
+    color:white;
+    padding:10px;
+    border:none;
+    margin-top:10px;
+    width:100%;
+}
+
+#editor {
+    background:white;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Fasika Ayalew</h1>
+<p>Poetry • Expression • Emotion</p>
+</header>
+
+<div class="container">
+
+<!-- EDITOR -->
+<div id="editor">
+<h2>✍️ Add New Poem</h2>
+
+<input type="text" id="title" placeholder="Poem Title">
+
+<textarea id="content" rows="5" placeholder="Write your poem..."></textarea>
+
+<button onclick="addPoem()">Add Poem</button>
+</div>
+
+<!-- POEMS DISPLAY -->
+<div id="poems"></div>
+
+</div>
+
+<script>
+// Load poems
+let poems = JSON.parse(localStorage.getItem("poems")) || [];
+
+function displayPoems() {
+    let container = document.getElementById("poems");
+    container.innerHTML = "";
+
+    poems.forEach(p => {
+        container.innerHTML += `
+        <div class="poem">
+            <h3>${p.title}</h3>
+            <p>${p.content.replace(/\n/g, "<br>")}</p>
+        </div>
+        `;
+    });
+}
+
+function addPoem() {
+    let title = document.getElementById("title").value;
+    let content = document.getElementById("content").value;
+
+    if(title === "" || content === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    poems.unshift({title, content});
+    localStorage.setItem("poems", JSON.stringify(poems));
+
+    document.getElementById("title").value = "";
+    document.getElementById("content").value = "";
+
+    displayPoems();
+}
+
+displayPoems();
+</script>
+
+</body>
+</html>
